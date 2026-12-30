@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Water Cycle — Online Test</title>
+<style>
+  :root {
+    --ink: #12303f;
+    --muted: #4c6b7d;
+    --line: #d5e6f0;
+    --brand: #0b6ea8;
+    --brand-dark: #08527d;
+    --ok: #157f3d;
+    --ok-bg: #eefaf1;
+    --no: #b3261e;
+    --no-bg: #fdefee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 24px 16px 56px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: #f2f8fc;
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  header {
+    background: linear-gradient(135deg, #0b6ea8, #26a1c9);
+    color: #fff;
+    border-radius: 16px;
+    padding: 26px 22px;
+    margin-bottom: 22px;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: clamp(1.35rem, 5.2vw, 1.9rem);
+    line-height: 1.25;
+  }
+  header p { margin: 0; font-size: 1rem; opacity: .95; }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
+  .intro { margin: 0 0 14px; color: var(--muted); }
+  label.field-label { display: block; font-weight: 600; margin-bottom: 8px; }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--ink);
+    border: 1px solid #b9d3e2;
+    border-radius: 10px;
+    background: #fbfdff;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: 3px solid #bfe3f5;
+    outline-offset: 1px;
+    border-color: var(--brand);
+  }
+  fieldset.question {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #fff;
+    padding: 18px 16px;
+    margin: 0 0 14px;
+  }
+  fieldset.question legend {
+    font-weight: 600;
+    padding: 0 6px;
+    color: var(--brand-dark);
+  }
+  .prompt { margin: 0 0 12px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 13px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 9px;
+    cursor: pointer;
+    background: #fbfdff;
+  }
+  .opt:last-of-type { margin-bottom: 0; }
+  .opt:hover { border-color: #9ccbe4; background: #f5fbfe; }
+  .opt input { margin: 4px 0 0; flex: 0 0 auto; accent-color: var(--brand); width: 18px; height: 18px; }
+  .opt .txt { flex: 1 1 auto; }
+  .opt .txt b { font-weight: 700; margin-right: 4px; }
+  fieldset.question.is-correct { border-color: #9ed6b2; background: var(--ok-bg); }
+  fieldset.question.is-wrong { border-color: #efb3ae; background: var(--no-bg); }
+  .opt.right { border-color: var(--ok); background: #e6f7ec; }
+  .opt.wrong { border-color: var(--no); background: #fbe3e1; }
+  .badge {
+    margin: 12px 0 0;
+    font-weight: 600;
+    font-size: .95rem;
+  }
+  .badge.ok { color: var(--ok); }
+  .badge.no { color: var(--no); }
+  .written { margin-bottom: 16px; }
+  .written textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-family: inherit;
+    line-height: 1.5;
+    color: var(--ink);
+    border: 1px solid #b9d3e2;
+    border-radius: 10px;
+    background: #fbfdff;
+    resize: vertical;
+  }
+  .btn {
+    display: inline-block;
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: inherit;
+    color: #fff;
+    background: var(--brand);
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--brand-dark); }
+  .btn.secondary { background: #e8f3f9; color: var(--brand-dark); border: 1px solid #b9d3e2; }
+  .btn.secondary:hover { background: #d9ecf5; }
+  .warning {
+    margin: 0 0 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff6e5;
+    border: 1px solid #f0cf8a;
+    color: #6b4b06;
+    font-weight: 600;
+  }
+  .warning:empty { display: none; }
+  .result-head { text-align: center; margin-bottom: 18px; }
+  .result-head h2 { margin: 0 0 4px; font-size: 1.3rem; color: var(--brand-dark); }
+  .score {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+    font-weight: 800;
+    color: var(--brand);
+    margin: 8px 0 4px;
+  }
+  .score .of { font-size: 1rem; font-weight: 600; color: var(--muted); }
+  .feedback { margin: 0; color: var(--muted); }
+  .answer-block {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    background: #fbfdff;
+  }
+  .answer-block h3 { margin: 0 0 6px; font-size: 1rem; color: var(--brand-dark); }
+  .answer-block p { margin: 0; white-space: pre-wrap; }
+  .note {
+    margin: 12px 0 0;
+    font-size: .95rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .teacher-note {
+    background: #eef7fc;
+    border: 1px solid #c3e0ef;
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: var(--brand-dark);
+    font-weight: 600;
+    margin: 0 0 16px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 24px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 480px) {
+    body { padding: 14px 12px 44px; font-size: 16px; }
+    .card, fieldset.question { padding: 16px 13px; }
+    header { padding: 22px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>The Water Cycle — Online Test</h1>
+    <p>Science, Grade 5 · Educational Technology Project</p>
+  </header>
+
+  <form id="quiz" novalidate>
+    <section class="card">
+      <p class="intro">Answer the ten multiple-choice questions, then write a short answer to the two questions at the end. Press Submit when you have finished.</p>
+      <label class="field-label" for="studentName">Your name</label>
+      <input type="text" id="studentName" name="studentName" autocomplete="name" placeholder="Write your full name">
+    </section>
+
+    <div id="warning" class="warning" role="alert"></div>
+
+    <fieldset class="question" id="q1">
+      <legend>Question 1</legend>
+      <p class="prompt">What is the water cycle?</p>
+      <label class="opt" for="q1a"><input type="radio" id="q1a" name="q1" value="0"><span class="txt"><b>a)</b> The continuous movement of water between Earth's surface and the atmosphere</span></label>
+      <label class="opt" for="q1b"><input type="radio" id="q1b" name="q1" value="1"><span class="txt"><b>b)</b> Rain falling on the ground during winter</span></label>
+      <label class="opt" for="q1c"><input type="radio" id="q1c" name="q1" value="2"><span class="txt"><b>c)</b> Water moving from a house to a school</span></label>
+      <label class="opt" for="q1d"><input type="radio" id="q1d" name="q1" value="3"><span class="txt"><b>d)</b> Water collecting in the sea and staying still</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q2">
+      <legend>Question 2</legend>
+      <p class="prompt">What is the main source of energy that drives the water cycle?</p>
+      <label class="opt" for="q2a"><input type="radio" id="q2a" name="q2" value="0"><span class="txt"><b>a)</b> The wind</span></label>
+      <label class="opt" for="q2b"><input type="radio" id="q2b" name="q2" value="1"><span class="txt"><b>b)</b> Heat from the sun</span></label>
+      <label class="opt" for="q2c"><input type="radio" id="q2c" name="q2" value="2"><span class="txt"><b>c)</b> Moonlight</span></label>
+      <label class="opt" for="q2d"><input type="radio" id="q2d" name="q2" value="3"><span class="txt"><b>d)</b> The movement of waves</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q3">
+      <legend>Question 3</legend>
+      <p class="prompt">At which stage does water vapour turn into tiny droplets of water?</p>
+      <label class="opt" for="q3a"><input type="radio" id="q3a" name="q3" value="0"><span class="txt"><b>a)</b> Evaporation</span></label>
+      <label class="opt" for="q3b"><input type="radio" id="q3b" name="q3" value="1"><span class="txt"><b>b)</b> Precipitation</span></label>
+      <label class="opt" for="q3c"><input type="radio" id="q3c" name="q3" value="2"><span class="txt"><b>c)</b> Condensation</span></label>
+      <label class="opt" for="q3d"><input type="radio" id="q3d" name="q3" value="3"><span class="txt"><b>d)</b> Surface runoff</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q4">
+      <legend>Question 4</legend>
+      <p class="prompt">When the droplets in a cloud grow heavy and join together, they:</p>
+      <label class="opt" for="q4a"><input type="radio" id="q4a" name="q4" value="0"><span class="txt"><b>a)</b> evaporate</span></label>
+      <label class="opt" for="q4b"><input type="radio" id="q4b" name="q4" value="1"><span class="txt"><b>b)</b> fall to the ground as precipitation</span></label>
+      <label class="opt" for="q4c"><input type="radio" id="q4c" name="q4" value="2"><span class="txt"><b>c)</b> turn into gas</span></label>
+      <label class="opt" for="q4d"><input type="radio" id="q4d" name="q4" value="3"><span class="txt"><b>d)</b> return to the groundwater</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q5">
+      <legend>Question 5</legend>
+      <p class="prompt">Which of the following is water in its gas state?</p>
+      <label class="opt" for="q5a"><input type="radio" id="q5a" name="q5" value="0"><span class="txt"><b>a)</b> Snow</span></label>
+      <label class="opt" for="q5b"><input type="radio" id="q5b" name="q5" value="1"><span class="txt"><b>b)</b> Ice</span></label>
+      <label class="opt" for="q5c"><input type="radio" id="q5c" name="q5" value="2"><span class="txt"><b>c)</b> Water vapour</span></label>
+      <label class="opt" for="q5d"><input type="radio" id="q5d" name="q5" value="3"><span class="txt"><b>d)</b> River water</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q6">
+      <legend>Question 6</legend>
+      <p class="prompt">The process that returns water from the ground surface to the atmosphere is:</p>
+      <label class="opt" for="q6a"><input type="radio" id="q6a" name="q6" value="0"><span class="txt"><b>a)</b> Condensation</span></label>
+      <label class="opt" for="q6b"><input type="radio" id="q6b" name="q6" value="1"><span class="txt"><b>b)</b> Precipitation</span></label>
+      <label class="opt" for="q6c"><input type="radio" id="q6c" name="q6" value="2"><span class="txt"><b>c)</b> Evaporation</span></label>
+      <label class="opt" for="q6d"><input type="radio" id="q6d" name="q6" value="3"><span class="txt"><b>d)</b> Collection</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q7">
+      <legend>Question 7</legend>
+      <p class="prompt">Water that soaks into the ground and is stored there is called:</p>
+      <label class="opt" for="q7a"><input type="radio" id="q7a" name="q7" value="0"><span class="txt"><b>a)</b> Groundwater</span></label>
+      <label class="opt" for="q7b"><input type="radio" id="q7b" name="q7" value="1"><span class="txt"><b>b)</b> Rainwater</span></label>
+      <label class="opt" for="q7c"><input type="radio" id="q7c" name="q7" value="2"><span class="txt"><b>c)</b> Surface water</span></label>
+      <label class="opt" for="q7d"><input type="radio" id="q7d" name="q7" value="3"><span class="txt"><b>d)</b> Sea water</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q8">
+      <legend>Question 8</legend>
+      <p class="prompt">Which is the correct order of the stages of the water cycle?</p>
+      <label class="opt" for="q8a"><input type="radio" id="q8a" name="q8" value="0"><span class="txt"><b>a)</b> Condensation, evaporation, precipitation, runoff</span></label>
+      <label class="opt" for="q8b"><input type="radio" id="q8b" name="q8" value="1"><span class="txt"><b>b)</b> Evaporation, condensation, precipitation, runoff and collection</span></label>
+      <label class="opt" for="q8c"><input type="radio" id="q8c" name="q8" value="2"><span class="txt"><b>c)</b> Precipitation, condensation, evaporation, runoff</span></label>
+      <label class="opt" for="q8d"><input type="radio" id="q8d" name="q8" value="3"><span class="txt"><b>d)</b> Runoff, precipitation, evaporation, condensation</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q9">
+      <legend>Question 9</legend>
+      <p class="prompt">Which of these is not a form of precipitation?</p>
+      <label class="opt" for="q9a"><input type="radio" id="q9a" name="q9" value="0"><span class="txt"><b>a)</b> Rain</span></label>
+      <label class="opt" for="q9b"><input type="radio" id="q9b" name="q9" value="1"><span class="txt"><b>b)</b> Snow</span></label>
+      <label class="opt" for="q9c"><input type="radio" id="q9c" name="q9" value="2"><span class="txt"><b>c)</b> Hail</span></label>
+      <label class="opt" for="q9d"><input type="radio" id="q9d" name="q9" value="3"><span class="txt"><b>d)</b> Fog</span></label>
+    </fieldset>
+
+    <fieldset class="question" id="q10">
+      <legend>Question 10</legend>
+      <p class="prompt">Which behaviour helps to conserve water?</p>
+      <label class="opt" for="q10a"><input type="radio" id="q10a" name="q10" value="0"><span class="txt"><b>a)</b> Leaving the tap running while brushing your teeth</span></label>
+      <label class="opt" for="q10b"><input type="radio" id="q10b" name="q10" value="1"><span class="txt"><b>b)</b> Washing a car with a hose for a long time</span></label>
+      <label class="opt" for="q10c"><input type="radio" id="q10c" name="q10" value="2"><span class="txt"><b>c)</b> Turning off the tap and fixing leaks</span></label>
+      <label class="opt" for="q10d"><input type="radio" id="q10d" name="q10" value="3"><span class="txt"><b>d)</b> Watering the garden at midday in summer</span></label>
+    </fieldset>
+
+    <section class="card">
+      <h2 style="margin:0 0 6px;font-size:1.15rem;color:#08527d;">Short answers</h2>
+      <p class="intro">Write two or three sentences for each question.</p>
+
+      <div class="written">
+        <label class="field-label" for="writtenA">A. Explain how clouds form in nature, using the terms evaporation and condensation.</label>
+        <textarea id="writtenA" name="writtenA" placeholder="Write your answer here"></textarea>
+      </div>
+
+      <div class="written" style="margin-bottom:0;">
+        <label class="field-label" for="writtenB">B. Why does water never run out on Earth even though people use it every day? Give two reasons.</label>
+        <textarea id="writtenB" name="writtenB" placeholder="Write your answer here"></textarea>
+      </div>
+    </section>
+
+    <button type="submit" class="btn" id="submitBtn">Submit</button>
+  </form>
+
+  <section id="result" class="card" hidden aria-live="polite">
+    <div class="result-head">
+      <h2 id="resultTitle">Your result</h2>
+      <p class="score"><span id="scoreValue">0</span> <span class="of">/ 10</span></p>
+      <p class="feedback" id="feedback"></p>
+    </div>
+    <p class="teacher-note">Your two written answers are shown below. Your teacher will mark them.</p>
+    <div class="answer-block">
+      <h3>A. How clouds form</h3>
+      <p id="answerA"></p>
+    </div>
+    <div class="answer-block">
+      <h3>B. Why water never runs out on Earth</h3>
+      <p id="answerB"></p>
+    </div>
+    <button type="button" class="btn secondary" id="againBtn">Try again</button>
+  </section>
+
+  <footer>The Water Cycle — Online Test · Science, Grade 5</footer>
+</div>
+
+<script>
+(function () {
+  var KEY = [0, 1, 2, 1, 2, 2, 0, 1, 3, 2];
+  var LETTERS = ['a', 'b', 'c', 'd'];
+  var TOTAL = KEY.length;
+
+  var form = document.getElementById('quiz');
+  var nameInput = document.getElementById('studentName');
+  var warning = document.getElementById('warning');
+  var result = document.getElementById('result');
+  var resultTitle = document.getElementById('resultTitle');
+  var scoreValue = document.getElementById('scoreValue');
+  var feedback = document.getElementById('feedback');
+  var answerA = document.getElementById('answerA');
+  var answerB = document.getElementById('answerB');
+  var submitBtn = document.getElementById('submitBtn');
+  var againBtn = document.getElementById('againBtn');
+
+  function showWarning(message) {
+    warning.textContent = message;
+    warning.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function feedbackFor(score) {
+    if (score === TOTAL) return 'Excellent work. You have mastered the stages of the water cycle.';
+    if (score >= 8) return 'Great work. Look at the questions marked in red and try again.';
+    if (score >= 5) return 'Good effort. Read the feedback on the questions marked in red, then try again.';
+    return 'Keep practising. Read the feedback on each question, then try again.';
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    warning.textContent = '';
+
+    var name = nameInput.value.trim();
+    if (!name) {
+      showWarning('Please write your name before you submit.');
+      nameInput.focus();
+      return;
+    }
+
+    var firstMissing = 0;
+    for (var i = 1; i <= TOTAL; i++) {
+      if (!form.querySelector('input[name="q' + i + '"]:checked')) {
+        firstMissing = i;
+        break;
+      }
+    }
+    if (firstMissing) {
+      showWarning('Please answer question ' + firstMissing + ' before you submit.');
+      var missingBlock = document.getElementById('q' + firstMissing);
+      if (missingBlock) missingBlock.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    var score = 0;
+    for (var n = 1; n <= TOTAL; n++) {
+      var block = document.getElementById('q' + n);
+      var chosen = form.querySelector('input[name="q' + n + '"]:checked');
+      var chosenIndex = parseInt(chosen.value, 10);
+      var keyIndex = KEY[n - 1];
+      var isRight = chosenIndex === keyIndex;
+      var rows = block.querySelectorAll('.opt');
+
+      if (isRight) score++;
+      block.classList.add(isRight ? 'is-correct' : 'is-wrong');
+      rows[keyIndex].classList.add('right');
+      if (!isRight) rows[chosenIndex].classList.add('wrong');
+
+      var badge = document.createElement('p');
+      badge.className = 'badge ' + (isRight ? 'ok' : 'no');
+      badge.textContent = isRight
+        ? 'Correct.'
+        : 'Not correct. The correct answer is ' + rows[keyIndex].querySelector('.txt').textContent.trim() + '.';
+      block.appendChild(badge);
+    }
+
+    var radios = form.querySelectorAll('input[type="radio"]');
+    for (var r = 0; r < radios.length; r++) radios[r].disabled = true;
+    nameInput.disabled = true;
+    submitBtn.hidden = true;
+
+    scoreValue.textContent = String(score);
+    resultTitle.textContent = name + ', here is your score';
+    feedback.textContent = feedbackFor(score);
+    answerA.textContent = document.getElementById('writtenA').value.trim() || 'No answer written.';
+    answerB.textContent = document.getElementById('writtenB').value.trim() || 'No answer written.';
+    result.hidden = false;
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  againBtn.addEventListener('click', function () {
+    form.reset();
+    warning.textContent = '';
+    result.hidden = true;
+    submitBtn.hidden = false;
+    nameInput.disabled = false;
+    var radios = form.querySelectorAll('input[type="radio"]');
+    for (var r = 0; r < radios.length; r++) radios[r].disabled = false;
+    for (var n = 1; n <= TOTAL; n++) {
+      var block = document.getElementById('q' + n);
+      block.classList.remove('is-correct', 'is-wrong');
+      var rows = block.querySelectorAll('.opt');
+      for (var o = 0; o < rows.length; o++) rows[o].classList.remove('right', 'wrong');
+      var badge = block.querySelector('.badge');
+      if (badge) block.removeChild(badge);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
